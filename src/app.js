@@ -4,7 +4,6 @@ const path = require('path');
 const connectDB = require('./db');
 const app = express();
 const port = process.env.PORT || 3000;
-
 app.use(express.json({ limit: '1mb' }));
 
 app.use('/api', (req, res, next) => {
@@ -63,3 +62,4 @@ if (require.main === module) {
 }
 
 module.exports = app;
+//hola
