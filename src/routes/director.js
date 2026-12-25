@@ -2,11 +2,12 @@
 const express = require('express');
 const router = express.Router();
 const directorController = require('../controllers/directorController');
+const asyncHandler = require('./asyncHandler');
 
-router.get('/', directorController.getAll);
-router.get('/:id', directorController.getById);
-router.post('/', directorController.create);
-router.put('/:id', directorController.update);
-router.delete('/:id', directorController.delete);
+router.get('/', asyncHandler(directorController.getAll));
+router.get('/:id', asyncHandler(directorController.getById));
+router.post('/', asyncHandler(directorController.create));
+router.put('/:id', asyncHandler(directorController.update));
+router.delete('/:id', asyncHandler(directorController.delete));
 
 module.exports = router;

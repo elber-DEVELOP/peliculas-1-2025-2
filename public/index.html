@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>Cinegest — Administración</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Cinegest inicio">
+        <span class="brand-mark">C</span>
+        <span>CINE<span class="brand-light">GEST</span><small>CONTROL DE CATÁLOGO</small></span>
+      </a>
+      <div class="side-label">GESTIÓN</div>
+      <nav id="navigation" aria-label="Secciones"></nav>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span><strong>Panel local</strong><small>Catálogo de películas</small></span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">BIBLIOTECA AUDIOVISUAL</div>
+          <h1 id="page-title">Películas y series</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-date" id="today"></span>
+          <button class="button button-primary" id="add-record" type="button"><span class="plus">+</span> Nuevo registro</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="Resumen del catálogo">
+        <article class="summary-card">
+          <span class="summary-icon violet">▣</span>
+          <span class="summary-label">TÍTULOS</span>
+          <strong id="stat-medias">—</strong>
+          <small>Películas y series</small>
+        </article>
+        <article class="summary-card">
+          <span class="summary-icon orange">✦</span>
+          <span class="summary-label">GÉNEROS</span>
+          <strong id="stat-generos">—</strong>
+          <small>Categorías disponibles</small>
+        </article>
+        <article class="summary-card">
+          <span class="summary-icon blue">◉</span>
+          <span class="summary-label">DIRECTORES</span>
+          <strong id="stat-directores">—</strong>
+          <small>En tu biblioteca</small>
+        </article>
+        <article class="summary-card">
+          <span class="summary-icon green">▤</span>
+          <span class="summary-label">PRODUCTORAS</span>
+          <strong id="stat-productoras">—</strong>
+          <small>Estudios registrados</small>
+        </article>
+      </section>
+
+      <section class="catalog-card">
+        <div class="catalog-heading">
+          <div>
+            <div class="eyebrow">TU COLECCIÓN</div>
+            <h2 id="section-title">Catálogo</h2>
+          </div>
+          <button class="button button-quiet" id="refresh" type="button" aria-label="Actualizar catálogo">↻ <span>Actualizar</span></button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Buscar en el catálogo..." autocomplete="off">
+          </label>
+          <span id="result-count" class="result-count"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-icon">✧</span>
+            <strong>No hay registros todavía</strong>
+            <span>Agrega el primero para comenzar tu catálogo.</span>
+            <button class="button button-primary" id="empty-add" type="button">Crear registro</button>
+          </div>
+          <div id="load-error" class="load-error" hidden></div>
+        </div>
+      </section>
+      <footer class="footer">Cinegest <span>·</span> Administra tu colección, a tu manera.</footer>
+    </main>
+  </div>
+
+  <dialog id="record-dialog" class="record-dialog">
+    <form id="record-form">
+      <div class="dialog-heading">
+        <div>
+          <div class="eyebrow" id="dialog-eyebrow">CATÁLOGO</div>
+          <h2 id="dialog-title">Nuevo registro</h2>
+        </div>
+        <button class="icon-button" id="close-dialog" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <div id="form-fields" class="form-fields"></div>
+      <div class="dialog-actions">
+        <button class="button button-quiet" id="cancel-dialog" type="button">Cancelar</button>
+        <button class="button button-primary" id="save-record" type="submit">Guardar registro</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

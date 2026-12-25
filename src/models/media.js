@@ -5,11 +5,14 @@ const mediaSchema = new mongoose.Schema({
   serial: {
     type: String,
     required: true,
-    unique: true
+    unique: true,
+    trim: true
   },
   titulo: {
     type: String,
-    required: true
+    required: true,
+    trim: true,
+    maxlength: 255
   },
   sinopsis: {
     type: String,
@@ -17,7 +20,9 @@ const mediaSchema = new mongoose.Schema({
   },
   url: {
     type: String,
-    required: true
+    required: true,
+    unique: true,
+    trim: true
   },
   imagen: {
     type: String,
@@ -25,7 +30,9 @@ const mediaSchema = new mongoose.Schema({
   },
   anio_estreno: {
     type: Number,
-    required: true
+    required: true,
+    min: 1888,
+    max: new Date().getFullYear() + 10
   },
   genero_id: {
     type: mongoose.Schema.Types.ObjectId,
@@ -48,7 +55,7 @@ const mediaSchema = new mongoose.Schema({
     required: true
   }
 }, {
-  timestamps: true // Esto añade createdAt y updatedAt automáticamente
+  timestamps: true
 });
 
 const Media = mongoose.model('Media', mediaSchema);
